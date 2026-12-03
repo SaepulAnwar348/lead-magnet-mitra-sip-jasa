@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPJasa — Tampilan Dalam Website (Lead Magnet Mitra)</title>
+  <!-- Load Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Plus Jakarta Sans Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Configure SIPJasa theme tokens
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brandNavy: '#0f172a',
+            brandBlue: '#1a66ff',
+            brandYellow: '#facc15',
+            brandGreen: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#f4f8ff] via-white to-[#f8fafc] text-brandNavy font-sans antialiased selection:bg-brandYellow selection:text-brandNavy">
+
+  <!-- Top Navbar Khusus Mitra -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-brandBlue flex items-center justify-center text-white font-extrabold text-lg shadow-xs">
+          S
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-lg tracking-tight text-brandNavy">SIP<span class="text-brandBlue">Jasa</span></span>
+        </div>
+      </a>
+
+      <span class="px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-brandNavy text-white shadow-xs">
+        Khusus Mitra
+      </span>
+    </div>
+  </header>
+
+  <!-- Konten Utama Lead Magnet Khusus Mitra 2 Kolom -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pt-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Kolom Kiri: Headline Gratis, Checklist Manfaat Panduan & Langkah Singkat Mitra -->
+      <section class="lg:col-span-7 space-y-5">
+        <div id="lmBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brandNavy text-white text-xs font-bold tracking-wide uppercase">
+          PANDUAN GRATIS MITRA JASA
+        </div>
+
+        <h1 id="lmTitle" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-brandNavy leading-[1.16] tracking-tight">
+          Wujudkan Lebih Banyak Pesanan &amp; Jadwal Lebih Rapi di
+          <span class="block mt-1.5 bg-gradient-to-r from-[#facc15] via-[#fde047] to-[#fef08a] text-brandNavy px-3.5 py-1 rounded-xl w-fit shadow-2xs">
+            SIPJasa
+          </span>
+        </h1>
+
+        <p id="lmDesc" class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+          Hubungkan keahlian jasa rumah tangga Anda langsung dengan pelanggan rumah tangga—lebih mudah ditemukan, tertata jadwalnya, dan terpercaya.
+        </p>
+
+        <!-- Kartu Checklist Isi Lead Magnet Mitra -->
+        <div id="lmChecklist" class="space-y-3"></div>
+
+        <!-- Kotak 4 Langkah Singkat Bergabung Mitra -->
+        <div class="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-3.5">
+          <h2 id="lmGuideHeading" class="text-lg sm:text-xl font-extrabold text-brandNavy">
+            4 Cara Mudah Bergabung &amp; Memulai di SIPJasa
+          </h2>
+          <ol id="lmStepsList" class="space-y-2.5 text-xs sm:text-sm text-slate-600"></ol>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Kartu Klaim Lead Magnet Gratis & Unduh E-Book Mitra -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-20">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-xl shadow-slate-900/10 overflow-hidden">
+          <div class="bg-brandNavy text-white px-6 py-4 flex items-center justify-between gap-2">
+            <span id="lmCardHeaderLabel" class="text-xs font-extrabold uppercase tracking-wider text-slate-200">
+              LEAD MAGNET MITRA JASA
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-brandYellow text-brandNavy text-[11px] font-extrabold uppercase">
+              GRATIS 100%
+            </span>
+          </div>
+
+          <div class="p-6 space-y-4">
+            <div>
+              <h2 id="lmFormTitle" class="text-xl sm:text-2xl font-extrabold text-brandNavy">
+                Klaim Panduan Mitra Gratis!
+              </h2>
+              <p id="lmFormSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+                Isi data usaha Anda di bawah, E-Book panduan mitra langsung terunduh.
+              </p>
+            </div>
+
+            <form id="leadMagnetForm" onsubmit="handleLeadMagnetClaim(event)" class="space-y-3.5">
+              <div>
+                <label for="lmName" class="block text-[11px] font-extrabold uppercase tracking-wider text-brandNavy mb-1.5">
+                  Nama Lengkap <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="lmName"
+                  type="text"
+                  required
+                  placeholder="Contoh: Raka Pratama"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm focus:outline-none focus:bg-white focus:border-brandBlue"
+                />
+              </div>
+
+              <div>
+                <label id="lmTopicLabel" for="lmTopic" class="block text-[11px] font-extrabold uppercase tracking-wider text-brandNavy mb-1.5">
+                  Bidang Jasa / Area Operasional <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="lmTopic"
+                  type="text"
+                  required
+                  placeholder="Contoh: Kebersihan, Servis AC, Pipa/Kran, Pertukangan"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm focus:outline-none focus:bg-white focus:border-brandBlue"
+                />
+              </div>
+
+              <div>
+                <label for="lmContact" class="block text-[11px] font-extrabold uppercase tracking-wider text-brandNavy mb-1.5">
+                  WhatsApp Aktif / Email <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="lmContact"
+                  type="text"
+                  required
+                  placeholder="Contoh: 081234567890 atau nama@email.com"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-sm focus:outline-none focus:bg-white focus:border-brandBlue"
+                />
+              </div>
+
+              <button
+                id="lmSubmitBtn"
+                type="submit"
+                class="w-full py-3.5 px-4 rounded-xl bg-brandBlue hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-600/20 transition cursor-pointer"
+              >
+                Klaim &amp; Download E-Book Mitra →
+              </button>
+            </form>
+
+            <div id="lmResultBox" class="hidden rounded-xl bg-blue-50 border border-blue-200 p-4 text-xs sm:text-sm text-brandNavy space-y-2">
+              <p id="lmResultText" class="leading-relaxed"></p>
+              <button
+                id="lmRedownloadBtn"
+                type="button"
+                onclick="downloadCurrentLeadMagnet()"
+                class="px-3.5 py-2 rounded-lg bg-brandNavy hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
+              >
+                Download Ulang E-Book
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Escapes special HTML characters before injecting text into HTML strings.
+     */
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Partner Lead Magnet data aligned with Panduan Verifikasi Mitra SIPJasa
+    const partnerLeadMagnetData = {
+      badge: 'PANDUAN GRATIS MITRA JASA',
+      titleLine1: 'Wujudkan Lebih Banyak Pesanan & Jadwal Lebih Rapi di',
+      highlight: 'SIPJasa',
+      desc: 'Hubungkan keahlian jasa rumah tangga Anda langsung dengan pelanggan rumah tangga—lebih mudah ditemukan, tertata jadwalnya, dan terpercaya.',
+      checklist: [
+        {
+          title: 'Jangkauan Pelanggan Rumah Tangga Aktif',
+          desc: 'Tampilkan keahlian kebersihan, servis AC, perbaikan pipa/kran, dan pertukangan.'
+        },
+        {
+          title: 'Profil Terverifikasi Admin (ACC)',
+          desc: 'Lengkapi data/identitas untuk pemeriksaan Admin agar akun resmi terverifikasi.'
+        },
+        {
+          title: 'Layanan, Tarif Acuan & Jadwal Rapi',
+          desc: 'Kelola jenis layanan, estimasi tarif dasar, dan slot jadwal kunjungan.'
+        },
+        {
+          title: 'Transparan, Update Progres & Repeat Order',
+          desc: 'Sepakati biaya tambahan (sparepart/penanganan khusus) sejak awal, update status, dan raih ulasan untuk repeat order.'
+        }
+      ],
+      guideHeading: '4 Cara Mudah Bergabung & Memulai di SIPJasa',
+      steps: [
+        'Daftar & tampilkan keahlian pada profil usaha dan kategori jasa Anda.',
+        'Verifikasi Admin (ACC) melalui pemeriksaan data/identitas yang diperlukan.',
+        'Kelola katalog layanan, patokan tarif dasar, dan ketersediaan jadwal.',
+        'Kerjakan pesanan tepat waktu, komunikasikan biaya tambahan sejak awal, update progres & raih repeat order.'
+      ],
+      cardHeaderLabel: 'LEAD MAGNET MITRA JASA',
+      formTitle: 'Klaim Panduan Mitra Gratis!',
+      formSubtitle: 'Isi data usaha Anda di bawah, E-Book panduan mitra langsung terunduh.',
+      topicLabel: 'Bidang Jasa / Area Operasional',
+      topicPlaceholder: 'Contoh: Kebersihan, Servis AC, Pipa/Kran, Pertukangan',
+      submitText: 'Klaim & Download E-Book Mitra →',
+      fileName: 'Panduan_Verifikasi_Mitra_SIPJasa.html',
+      ebookTitle: 'E-Book Panduan Verifikasi Mitra SIPJasa'
+    };
+
+    let lastClaimRecord = null;
+
+    /**
+     * Renders the partner Lead Magnet checklist, 4 onboarding steps, and claim form labels.
+     */
+    function renderLeadMagnetView() {
+      try {
+        const data = partnerLeadMagnetData;
+
+        document.getElementById('lmBadge').textContent = data.badge;
+        document.getElementById('lmTitle').innerHTML =
+          escapeHtml(data.titleLine1) +
+          '<span class="block mt-1.5 bg-gradient-to-r from-[#facc15] via-[#fde047] to-[#fef08a] text-brandNavy px-3.5 py-1 rounded-xl w-fit shadow-2xs">' +
+          escapeHtml(data.highlight) +
+          '</span>';
+        document.getElementById('lmDesc').textContent = data.desc;
+
+        document.getElementById('lmChecklist').innerHTML = data.checklist
+          .map(function (item) {
+            return (
+              '<div class="rounded-2xl bg-[#eef4ff] border border-blue-200/80 p-4 flex items-start gap-3.5">' +
+              '<span class="w-6 h-6 rounded-lg bg-brandBlue text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>' +
+              '<div>' +
+              '<h3 class="text-sm sm:text-base font-bold text-brandNavy">' + escapeHtml(item.title) + '</h3>' +
+              '<p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">' + escapeHtml(item.desc) + '</p>' +
+              '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        document.getElementById('lmGuideHeading').textContent = data.guideHeading;
+
+        document.getElementById('lmStepsList').innerHTML = data.steps
+          .map(function (step, idx) {
+            return (
+              '<li class="flex items-start gap-2.5">' +
+              '<span class="w-5 h-5 rounded-full bg-brandNavy text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">' +
+              (idx + 1) +
+              '</span>' +
+              '<span>' + escapeHtml(step) + '</span>' +
+              '</li>'
+            );
+          })
+          .join('');
+
+        document.getElementById('lmCardHeaderLabel').textContent = data.cardHeaderLabel;
+        document.getElementById('lmFormTitle').textContent = data.formTitle;
+        document.getElementById('lmFormSubtitle').textContent = data.formSubtitle;
+        document.getElementById('lmTopicLabel').innerHTML =
+          escapeHtml(data.topicLabel) + ' <span class="text-rose-600">*</span>';
+        document.getElementById('lmTopic').placeholder = data.topicPlaceholder;
+        document.getElementById('lmSubmitBtn').textContent = data.submitText;
+      } catch (err) {
+        console.error('Gagal merender tampilan Lead Magnet Mitra:', err);
+      }
+    }
+
+    /**
+     * Generates and downloads a personalized HTML E-Book for the claimed partner Lead Magnet.
+     */
+    function triggerLeadMagnetDownload(record) {
+      try {
+        const data = partnerLeadMagnetData;
+        const bulletsHtml = data.checklist
+          .map(function (item) {
+            return '<li><strong>' + escapeHtml(item.title) + ':</strong> ' + escapeHtml(item.desc) + '</li>';
+          })
+          .join('');
+        const stepsHtml = data.steps
+          .map(function (step) {
+            return '<li>' + escapeHtml(step) + '</li>';
+          })
+          .join('');
+
+        const docHtml =
+          '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8" /><title>' +
+          escapeHtml(data.ebookTitle) +
+          '</title><style>body{font-family:Arial,sans-serif;background:#f4f7fb;color:#0f172a;padding:32px;line-height:1.6}.wrap{max-width:720px;margin:0 auto;background:#fff;border-radius:16px;padding:28px;border:1px solid #e2e8f0}.meta{background:#eef4ff;padding:14px;border-radius:10px;margin:16px 0}</style></head><body><div class="wrap"><h1>' +
+          escapeHtml(data.ebookTitle) +
+          '</h1><p>' +
+          escapeHtml(data.desc) +
+          '</p><div class="meta"><strong>Nama:</strong> ' +
+          escapeHtml(record.name) +
+          '<br /><strong>Bidang Jasa / Area:</strong> ' +
+          escapeHtml(record.topic) +
+          '<br /><strong>Kontak:</strong> ' +
+          escapeHtml(record.contact) +
+          '</div><h2>Poin Utama Mitra</h2><ul>' +
+          bulletsHtml +
+          '</ul><h2>4 Cara Mudah Bergabung &amp; Memulai</h2><ol>' +
+          stepsHtml +
+          '</ol></div></body></html>';
+
+        const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = data.fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+      } catch (err) {
+        console.error('Gagal mengunduh E-Book Lead Magnet Mitra:', err);
+      }
+    }
+
+    function downloadCurrentLeadMagnet() {
+      if (lastClaimRecord) {
+        triggerLeadMagnetDownload(lastClaimRecord);
+      }
+    }
+
+    function handleLeadMagnetClaim(event) {
+      event.preventDefault();
+      const name = document.getElementById('lmName').value.trim();
+      const topic = document.getElementById('lmTopic').value.trim();
+      const contact = document.getElementById('lmContact').value.trim();
+
+      if (!name || !topic || !contact) {
+        return;
+      }
+
+      lastClaimRecord = {
+        name: name,
+        topic: topic,
+        contact: contact
+      };
+
+      triggerLeadMagnetDownload(lastClaimRecord);
+
+      const data = partnerLeadMagnetData;
+      const resultBox = document.getElementById('lmResultBox');
+      document.getElementById('lmResultText').innerHTML =
+        '<strong>E-Book Panduan Mitra Sedang Diunduh!</strong><br />' +
+        'File <code>' + escapeHtml(data.fileName) + '</code> untuk <strong>' + escapeHtml(name) + '</strong> (' + escapeHtml(topic) + ') telah disiapkan.';
+      resultBox.classList.remove('hidden');
+    }
+
+    renderLeadMagnetView();
+  </script>
+</body>
+</html>
